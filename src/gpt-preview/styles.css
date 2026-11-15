@@ -1,0 +1,55 @@
+:root{--navy:#0a1931;--yellow:#ffd700;--yellow2:#ffcf33;--ink:#0a1931;--paper:#f8fafc;--line:#e2e8f0}
+*{box-sizing:border-box}
+/* ===== EDGE-TO-EDGE MOBILE FIT: never allow horizontal scroll ===== */
+html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0}
+img,video,iframe{max-width:100%;height:auto}
+main,section,header,footer{max-width:100vw}
+.min-w-0{min-width:0}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:Poppins,"Segoe UI",Roboto,Arial,"DejaVu Sans","Noto Sans",sans-serif}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:.8rem 1rem;outline:0}
+.field:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(255,215,0,.2)}
+.btn{border:0;border-radius:12px;background:var(--yellow);color:var(--navy);cursor:pointer;font-weight:700;padding:.8rem 1rem}
+.btn:disabled{opacity:.7;cursor:not-allowed}
+.toast{position:fixed;right:18px;bottom:18px;z-index:80;border-radius:12px;background:var(--navy);color:#fff;padding:.8rem 1rem;max-width:90vw}
+.hide{display:none!important}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(10,25,49,.3);border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg-in{animation:fadeUp .25s ease}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.typing-dot{display:inline-block;width:6px;height:6px;margin:0 1px;border-radius:50%;background:#94a3b8;animation:blink 1.2s infinite both}
+.typing-dot:nth-child(2){animation-delay:.2s}.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+/* ============ DARK THEME ONLY ============ */
+html[data-theme="dark"]{--paper:#0A0A0A;--ink:#f8fafc;--line:rgba(255,255,255,.08)}
+html[data-theme="dark"] body{background:#0A0A0A;color:#f8fafc}
+html[data-theme="dark"] .field{background:#111827;border-color:rgba(255,255,255,.08);color:#f8fafc}
+html[data-theme="dark"] .bg-white{background-color:#111827!important;color:#f8fafc!important}
+html[data-theme="dark"] .bg-white\/10{background-color:rgba(255,255,255,.06)!important}
+html[data-theme="dark"] .bg-\[\#f8fafc\],html[data-theme="dark"] .bg-\[\#f1f5f9\],html[data-theme="dark"] .bg-\[\#eef2f7\],html[data-theme="dark"] .bg-\[\#e8eef7\]{background-color:#111827!important}
+html[data-theme="dark"] .bg-\[\#fff8dc\]{background-color:#111827!important}
+html[data-theme="dark"] .bg-\[\#eef6ff\]{background-color:#0f2a4a!important}
+html[data-theme="dark"] .bg-\[\#0f5ed7\]{background-color:#0072FF!important}
+html[data-theme="dark"] .text-\[\#0a1931\]{color:#f8fafc!important}
+html[data-theme="dark"] .text-\[\#0f5ed7\]{color:#00C6FF!important}
+html[data-theme="dark"] .text-\[\#64748b\]{color:#7A8BAE!important}
+html[data-theme="dark"] .text-\[\#94a3b8\],html[data-theme="dark"] .text-\[\#9aa8bc\]{color:#94a3b8!important}
+html[data-theme="dark"] .text-\[\#475569\],html[data-theme="dark"] .text-\[\#57534e\]{color:#cbd5e1!important}
+html[data-theme="dark"] .text-\[\#047857\]{color:#5eead4!important}
+html[data-theme="dark"] .border-\[\#e2e8f0\],html[data-theme="dark"] .border-\[\#eef2f7\]{border-color:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .border-\[\#cbd5e1\]{border-color:rgba(255,255,255,.14)!important}
+html[data-theme="dark"] .ring-\[\#eef2f7\]{--tw-ring-color:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .divide-\[\#eef2f7\]>*{border-color:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .bg-\[\#ffd700\],html[data-theme="dark"] .bg-\[\#ffcf33\]{background-image:linear-gradient(to right,#00C6FF,#0072FF)!important;background-color:#0072FF!important;color:#fff!important;border-radius:999px}
+html[data-theme="dark"] .bg-\[\#ffd700\] .text-\[\#0a1931\],html[data-theme="dark"] .bg-\[\#ffcf33\] .text-\[\#0a1931\]{color:#fff!important}
+html[data-theme="dark"] aside{background:#0A0A0A!important;border-color:rgba(255,255,255,.05)!important}
+html[data-theme="dark"] .wallet-card,html[data-theme="dark"] .balance-card{background:linear-gradient(135deg,#2ABFFF,#0090FF 55%,#0066FF)!important;border-radius:24px;box-shadow:0 10px 40px rgba(0,132,255,.3);color:#fff!important}
+html[data-theme="dark"] .wallet-card *,html[data-theme="dark"] .balance-card *{color:#fff!important}
+html[data-theme="dark"] .dark-primary,html[data-theme="dark"] .btn,html[data-theme="dark"] a[href="#/create-account"],html[data-theme="dark"] button[type="submit"]{background-image:linear-gradient(to right,#00C6FF,#0072FF)!important;background-color:#0072FF!important;color:#fff!important;border-color:transparent!important}
+html[data-theme="dark"] .dark-primary{border-radius:999px}
+html[data-theme="dark"] .bottom-nav .active{color:#00C6FF!important;background:rgba(0,198,255,.1)!important;border-radius:999px}
+
+/* React entry point keeps the source document's global sizing and font setup. */
+#root { min-height: 100vh; }
