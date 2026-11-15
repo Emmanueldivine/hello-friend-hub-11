@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as GptPreviewRouteImport } from './routes/gpt-preview'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAssignmentsRouteImport } from './routes/admin/assignments'
@@ -45,6 +46,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GptPreviewRoute = GptPreviewRouteImport.update({
+  id: '/gpt-preview',
+  path: '/gpt-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -176,6 +182,7 @@ const StudentAssignmentIdRoute = StudentAssignmentIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/gpt-preview': typeof GptPreviewRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
   '/admin/chats': typeof AdminChatsRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/gpt-preview': typeof GptPreviewRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
   '/admin/chats': typeof AdminChatsRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/gpt-preview': typeof GptPreviewRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin/assignments': typeof AdminAssignmentsRoute
   '/admin/chats': typeof AdminChatsRoute
@@ -265,6 +274,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/gpt-preview'
     | '/reset-password'
     | '/admin/assignments'
     | '/admin/chats'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/gpt-preview'
     | '/reset-password'
     | '/admin/assignments'
     | '/admin/chats'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/gpt-preview'
     | '/reset-password'
     | '/admin/assignments'
     | '/admin/chats'
@@ -352,6 +364,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  GptPreviewRoute: typeof GptPreviewRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   AdminLoginRoute: typeof AdminLoginRoute
   StudentAssignmentsRoute: typeof StudentAssignmentsRoute
@@ -384,6 +397,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gpt-preview': {
+      id: '/gpt-preview'
+      path: '/gpt-preview'
+      fullPath: '/gpt-preview'
+      preLoaderRoute: typeof GptPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -593,6 +613,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  GptPreviewRoute: GptPreviewRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   AdminLoginRoute: AdminLoginRoute,
   StudentAssignmentsRoute: StudentAssignmentsRoute,
