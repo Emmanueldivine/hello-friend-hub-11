@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep school-name canonicalization in a shared pure utility so admin school counts and filters use the same rules and can be regression-tested.
+- Keep alternate student previews in isolated routes with dedicated browser storage; never call live account, upload, or payment services from a design preview, because comparison must not alter real student activity.
