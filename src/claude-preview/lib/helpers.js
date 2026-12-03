@@ -153,19 +153,7 @@ export const addNotif = (t) => {
 };
 
 /* ---------- staff (sub-admins) ---------- */
-export function seedStaff() {
-  if (read("sub-admins", null)) return;
-  const now = Date.now(),
-    min = 60000;
-  write("sub-admins", [
-    { id: "st-1", name: "Dr. Amaka Obi", title: "Nursing & Medical Specialist", rating: 4.9, reviews: 214, completed: 530, lastActive: now - 1 * min },
-    { id: "st-2", name: "Engr. Tunde Bello", title: "Engineering & Technical Writer", rating: 4.8, reviews: 176, completed: 412, lastActive: now - 8 * min },
-    { id: "st-3", name: "Mrs. Chioma Eze", title: "Accounting & Finance Expert", rating: 4.7, reviews: 143, completed: 355, lastActive: now - 20 * min },
-    { id: "st-4", name: "Mr. David Okafor", title: "Computer Science & Coding", rating: 4.9, reviews: 198, completed: 489, lastActive: now - 3 * min },
-    { id: "st-5", name: "Barr. Ngozi Umeh", title: "Law & Legal Research", rating: 4.6, reviews: 112, completed: 268, lastActive: now - 40 * min },
-    { id: "st-6", name: "Mr. Samuel Ade", title: "Economics & Business Admin", rating: 4.8, reviews: 159, completed: 377, lastActive: now - 12 * min },
-  ]);
-}
+export function seedStaff() {}
 export const staffList = () => read("sub-admins", []);
 
 export const onlineState = (s) => {
