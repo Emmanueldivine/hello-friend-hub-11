@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+// @ts-expect-error User-provided React JSX is mounted as the main student experience.
+import ClaudeApp from "@/claude-preview/App.jsx";
+import { ClaudeBackendProvider } from "@/claude-preview/lib/backend.jsx";
 
 export const Route = createFileRoute("/")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Unieveryhelp — Assignment & Project Help for Students" },
@@ -23,10 +27,8 @@ export const Route = createFileRoute("/")({
 
 function StudentApp() {
   return (
-    <iframe
-      title="Unieveryhelp student portal"
-      src="/student.html"
-      style={{ width: "100%", height: "100vh", border: 0, display: "block" }}
-    />
+    <ClaudeBackendProvider>
+      <ClaudeApp />
+    </ClaudeBackendProvider>
   );
 }

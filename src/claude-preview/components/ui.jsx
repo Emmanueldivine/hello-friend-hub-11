@@ -122,14 +122,14 @@ export function Icon({ name, className = "w-[18px] h-[18px]" }) {
   );
 }
 
-export function Logo({ textNavy = false }) {
+export function Logo({ textNavy = false, noDomain = false }) {
   return (
     <span className="flex items-center" style={{ gap: "10px" }}>
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ffd700] text-[#0a1931]">
         <Icon name="cap" className="w-5 h-5" />
       </span>
       <span className={`text-[18px] font-extrabold ${textNavy ? "text-[#0a1931]" : "text-white"}`}>
-        Unieveryhelp<span className="text-[#ffd700]">.com</span>
+        Unieveryhelp{noDomain ? null : <span className="text-[#ffd700]">.com</span>}
       </span>
     </span>
   );
